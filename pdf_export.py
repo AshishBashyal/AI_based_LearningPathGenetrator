@@ -29,9 +29,9 @@ def _base_pdf():
 
 def _header_band(pdf, title, subtitle):
     pdf.set_fill_color(*DARK)
-    pdf.rect(0, 0, 210, 42, "F")
+    pdf.rect(0, 0, pdf.w, 42, "F")
     pdf.set_fill_color(*GOLD)
-    pdf.rect(0, 40, 210, 2, "F")
+    pdf.rect(0, 40, pdf.w, 2, "F")
     pdf.set_text_color(*GOLD)
     pdf.set_font("Helvetica", "B", 18)
     pdf.set_xy(20, 10)
@@ -81,7 +81,7 @@ def _bullet(pdf, text, color=None, indent=26):
     pdf.set_x(indent)
     pdf.cell(5, 6, "-")
     pdf.set_x(indent + 5)
-    pdf.multi_cell(0, 6, text, ln=True)
+    pdf.multi_cell(0, 6, text)
 
 
 def _score_box(pdf, score, grade):
@@ -153,7 +153,7 @@ def generate_progress_pdf(
             pdf.set_x(28)
             pdf.cell(8, 6, prefix)
             pdf.set_x(36)
-            pdf.multi_cell(0, 6, s["title"], ln=True)
+            pdf.multi_cell(0, 6, s["title"])
 
         pdf.ln(2)
 
@@ -162,7 +162,7 @@ def generate_progress_pdf(
     pdf.set_text_color(*GREY)
     pdf.cell(0, 6, "AI Learning Path Generator  -  Progress Report", align="C")
 
-    return bytes(pdf.output())
+    return pdf.output()
 
 
 # ── 2. Submission Review Report ───────────────────────────────────
@@ -187,7 +187,7 @@ def generate_review_pdf(
     pdf.set_font("Helvetica", "", 9)
     pdf.set_text_color(*WHITE)
     pdf.set_x(20)
-    pdf.multi_cell(110, 6, feedback.get("summary", ""), ln=True)
+    pdf.multi_cell(110, 6, feedback.get("summary", ""))
     pdf.ln(3)
     _divider(pdf)
 
@@ -220,7 +220,7 @@ def generate_review_pdf(
             pdf.set_font("Helvetica", "", 8)
             pdf.set_text_color(*WHITE)
             pdf.set_x(26)
-            pdf.multi_cell(164, 5, comment, ln=True)
+            pdf.multi_cell(164, 5, comment)
             pdf.ln(2)
 
     next_steps = feedback.get("next_steps", [])
@@ -234,7 +234,7 @@ def generate_review_pdf(
             pdf.cell(8, 6, str(i) + ".")
             pdf.set_font("Helvetica", "", 8)
             pdf.set_text_color(*WHITE)
-            pdf.multi_cell(0, 6, step, ln=True)
+            pdf.multi_cell(0, 6, step)
         pdf.ln(2)
 
     pdf.set_y(-20)
@@ -242,4 +242,4 @@ def generate_review_pdf(
     pdf.set_text_color(*GREY)
     pdf.cell(0, 6, "AI Learning Path Generator  -  Submission Review Report", align="C")
 
-    return bytes(pdf.output())
+    return pdf.output()
