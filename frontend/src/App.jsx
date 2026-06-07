@@ -2,6 +2,8 @@ import { Routes, Route, NavLink } from 'react-router-dom';
 import { Home as HomeIcon, BarChart2, CheckSquare, Search } from 'lucide-react';
 import Home from './pages/Home';
 import Progress from './pages/Progress';
+import Tasks from './pages/Tasks';
+import Review from './pages/Review';
 
 export default function App() {
   return (
@@ -37,8 +39,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/progress" element={<Progress />} />
-          <Route path="/tasks" element={<h2>Tasks Component Coming Soon</h2>} />
-          <Route path="/review" element={<h2>Review Component Coming Soon</h2>} />
+          <Route path="/tasks" element={<Tasks />} />
+          <Route path="/review" element={<Review />} />
         </Routes>
       </main>
     </div>
